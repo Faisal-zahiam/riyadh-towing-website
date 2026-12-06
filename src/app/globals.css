@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #ffc800;
+  --color-brand-dark: #e0a800;
+  --color-ink: #0b0b0c;
+  --color-ink-soft: #17171a;
+  --color-ink-line: #2a2a2f;
+  --color-paper: #ffffff;
+  --color-mist: #f5f5f2;
+  --color-wa: #1fae55;
+  --font-sans: "Cairo", system-ui, "Segoe UI", Tahoma, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  text-rendering: optimizeLegibility;
+}
+
+/* Yellow/black hazard band used as a section divider */
+.hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-brand) 0 18px,
+    var(--color-ink) 18px 36px
+  );
+}
+
+/* Scroll-reveal (enabled only when JS has run, so content is never hidden without JS) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes ring {
+  0%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(-12deg); }
+  20%, 40% { transform: rotate(12deg); }
+  50% { transform: rotate(0); }
+}
+.animate-ring { animation: ring 2.4s ease-in-out infinite; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(31 174 85 / 0.55); }
+  100% { box-shadow: 0 0 0 16px rgb(31 174 85 / 0); }
+}
+.animate-pulse-ring { animation: pulse-ring 1.8s ease-out infinite; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-ring, .animate-pulse-ring { animation: none; }
+}
